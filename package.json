@@ -22,11 +22,11 @@
   "dependencies": {
     "@ant-design/v5-patch-for-react-19": "^1.0.3",
     "antd": "^5.29.1",
-    "axios": "^1.13.2",
+    "axios": "^1.22.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-hook-form": "^7.66.1",
-    "react-router-dom": "^7.9.6",
+    "react-router-dom": "^7.18.7",
     "recharts": "^3.4.1",
     "zustand": "^5.0.8"
   },
@@ -52,6 +52,10 @@
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild"
-    ]
+    ],
+    "overrides": {
+      "form-data@>=4.0.0 <4.0.6": "4.0.6",
+      "follow-redirects@<1.16.3": "1.16.3"
+    }
   }
 }
