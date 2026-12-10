@@ -1,14 +1,16 @@
 import { useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { Button, Card, Skeleton, Table, Tag } from 'antd';
+import { Button, Card, Skeleton, Statistic, Table, Tag } from 'antd';
 import { ArrowRightOutlined, ReloadOutlined, CheckCircleOutlined } from '@ant-design/icons';
 import { platformApi } from '../features/platform/api/platformApi';
 import { useRemoteData } from '../shared/hooks/useRemoteData';
 import { LoadError, Metric, PageHeading } from '../shared/components/admin/PageHeading';
 import { useAuthStore } from '../features/auth/store/authStore';
+import { alimtalkApi } from '../features/alimtalk/api/alimtalkApi';
 
 export default function Dashboard() {
   const state = useRemoteData(useCallback(() => platformApi.getStats(), []));
+  const solapi = useRemoteData(useCallback(() => alimtalkApi.getSolapiBalance(), []));
   const user = useAuthStore((value) => value.user);
   const stats = state.data;
   const tasks = [
@@ -89,6 +91,20 @@ export default function Dashboard() {
           note="소중한 가족이 된 만남"
         />
       </div>
+      <div className="section-heading">
+        <h2>알림톡 운영</h2>
+        <Link to="/settings/alimtalk">알림톡 관리 <ArrowRightOutlined /></Link>
+      </div>
+      <Card>
+        {solapi.error ? (
+          <div role="alert">
+            <span>솔라피 잔액을 불러오지 못했습니다. </span>
+            <Button size="small" onClick={solapi.reload}>다시 조회</Button>
+          </div>
+        ) : (
+          <Statistic title="솔라피 잔액" value={solapi.data} suffix="원" loading={solapi.loading} />
+        )}
+      </Card>
       <div className="dashboard-columns">
         <Card title="확인이 필요한 일" extra={<Tag className="soft-tag">운영 체크</Tag>}>
           <div className="task-list">
