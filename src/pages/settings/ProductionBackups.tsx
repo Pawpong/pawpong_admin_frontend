@@ -38,13 +38,13 @@ function BackupContent() {
         </Popconfirm>
       </Space>} />
     <LoadError error={state.error} retry={state.reload} />
-    {state.data && !state.data.enabled && <Alert type="warning" showIcon message="운영 백업이 아직 활성화되지 않았습니다."
-      description="Control의 전용 키 설정과 백업 워커 준비를 확인하세요. 로컬에서는 실행할 수 없습니다." />}
+    {state.data && !state.data.enabled && <Alert type="warning" showIcon message="포퐁 백업 워커가 활성화되지 않았습니다."
+      description={<Space wrap><span>이 화면은 Control 백업 이력과 연동되지 않습니다.</span><a href="https://control.kscold.com/backups" target="_blank" rel="noreferrer">Control 백업 관리 열기</a></Space>} />}
     <Alert type="info" showIcon message="완료는 암호화 파일 업로드 완료를 뜻합니다."
       description="실시간 논리 백업은 단일 시점 스냅샷이 아닙니다. 복원 검증은 별도 격리 DB에서 진행하며 이 화면에서는 운영 복원·삭제를 제공하지 않습니다." />
     <Card title="최근 백업 50건">
       <Table<BackupJob> rowKey="jobId" loading={state.loading} dataSource={state.data?.jobs || []} scroll={{ x: 760 }}
-        locale={{ emptyText: state.error ? '조회 실패' : '백업 이력이 없습니다.' }} columns={[
+        locale={{ emptyText: state.error ? '조회 실패' : state.data?.enabled ? '백업 이력이 없습니다.' : '포퐁 백업 이력을 조회할 수 없습니다.' }} columns={[
           { title: '요청 ID', dataIndex: 'jobId' },
           { title: '실행', dataIndex: 'trigger', render: value => value === 'scheduled' ? '자동' : '수동' },
           { title: '상태', dataIndex: 'status', render: value => <Tag color={value === 'completed' ? 'green' : value === 'failed' ? 'red' : 'blue'}>
