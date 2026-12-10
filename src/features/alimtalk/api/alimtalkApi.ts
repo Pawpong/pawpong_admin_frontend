@@ -14,6 +14,10 @@ import type {
  * 엔드포인트: /api/alimtalk-admin/*
  */
 export const alimtalkApi = {
+  getSolapiBalance: async (): Promise<number> => {
+    const response = await apiClient.get<ApiResponse<{ balance: number }>>('/alimtalk-admin/solapi/balance');
+    return response.data.data.balance;
+  },
   /**
    * 알림톡 템플릿 목록 조회
    * 엔드포인트: GET /api/alimtalk-admin/templates

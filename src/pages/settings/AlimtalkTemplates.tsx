@@ -7,11 +7,14 @@ import { AlimtalkTable } from '../../features/alimtalk/ui/AlimtalkTable';
 import { AlimtalkCreateModal } from '../../features/alimtalk/ui/AlimtalkCreateModal';
 import { AlimtalkEditModal } from '../../features/alimtalk/ui/AlimtalkEditModal';
 import { AlimtalkDetailModal } from '../../features/alimtalk/ui/AlimtalkDetailModal';
+import { SolapiManagement } from '../../features/alimtalk/ui/SolapiManagement';
+import { useAuthStore } from '../../features/auth/store/authStore';
 
 /**
  * 알림톡 템플릿 관리 페이지
  */
 export default function AlimtalkTemplates() {
+  const sessionRevision = useAuthStore((state) => state.user?.refreshToken);
   const { templates, loading, refreshing, selectedTemplate, create, edit, detail, handleDelete, handleToggleActive, handleRefreshCache } = useAlimtalkCrud();
 
   return (
@@ -29,6 +32,7 @@ export default function AlimtalkTemplates() {
         }
       />
 
+      <SolapiManagement key={sessionRevision} />
       <AlimtalkTable
         templates={templates}
         loading={loading}
