@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, Button, Form, Input, Modal, Select, Space, Statistic, Table, Tag, Typography, message } from 'antd';
 import { PlusOutlined, ReloadOutlined } from '@ant-design/icons';
-import apiClient from '../../../shared/api/axios';
+import apiClient from '../api/solapiClient';
 import type { ApiResponse } from '../../../shared/types/api.types';
 
 type Template = { templateId: string; name: string; content: string; categoryCode: string; status: string; comments?: { content: string }[] };
@@ -84,7 +84,7 @@ export function SolapiManagement() {
 
   return <section aria-label="솔라피 관리" style={{ marginBottom: 32 }}>
     <Space style={{ width: '100%', justifyContent: 'space-between', marginBottom: 16 }} wrap>
-      <Statistic title="솔라피 잔액" value={balance} suffix="원" loading={loading} />
+      <Statistic title="솔라피 잔액" value={balance ?? '—'} suffix="원" loading={loading} />
       <Space><Button icon={<ReloadOutlined />} onClick={() => void load(keys[keys.length - 1])} loading={loading}>조회</Button>
         <Button icon={<PlusOutlined />} onClick={() => { setEditing(undefined); form.resetFields(); setVisible(true); }} disabled={!categories.length}>솔라피 템플릿 등록</Button></Space>
     </Space>

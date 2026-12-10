@@ -10,8 +10,11 @@ import { alimtalkApi } from '../features/alimtalk/api/alimtalkApi';
 
 export default function Dashboard() {
   const state = useRemoteData(useCallback(() => platformApi.getStats(), []));
-  const solapi = useRemoteData(useCallback(() => alimtalkApi.getSolapiBalance(), []));
   const user = useAuthStore((value) => value.user);
+  const solapi = useRemoteData(useCallback(
+    () => user?.refreshToken ? alimtalkApi.getSolapiBalance() : Promise.reject(new Error('로그인이 필요합니다.')),
+    [user?.refreshToken],
+  ));
   const stats = state.data;
   const tasks = [
     {

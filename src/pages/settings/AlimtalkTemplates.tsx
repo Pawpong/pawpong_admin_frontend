@@ -14,7 +14,7 @@ import { useAuthStore } from '../../features/auth/store/authStore';
  * 알림톡 템플릿 관리 페이지
  */
 export default function AlimtalkTemplates() {
-  const sessionRevision = useAuthStore((state) => state.sessionRevision);
+  const sessionRevision = useAuthStore((state) => state.user?.refreshToken);
   const { templates, loading, refreshing, selectedTemplate, create, edit, detail, handleDelete, handleToggleActive, handleRefreshCache } = useAlimtalkCrud();
 
   return (
