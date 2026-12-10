@@ -20,6 +20,7 @@ beforeEach(() => {
 test('알림톡 변경 요청은 로그인 세션이 바뀌면 이전 응답을 버린다', async () => {
   client.defaults.adapter = async config => {
     assert.equal(config.headers.Authorization, 'Bearer access-a');
+    assert.equal(JSON.stringify(config).includes('session-a'), false);
     localStorage.setItem('refreshToken', 'session-b');
     return { config, status: 200, statusText: 'OK', headers: {}, data: {} };
   };
