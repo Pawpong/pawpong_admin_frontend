@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, Button, Form, Input, Modal, Select, Space, Statistic, Table, Tag, Typography, message } from 'antd';
+import { Alert, Button, Form, Grid, Input, Modal, Select, Space, Statistic, Table, Tag, Typography, message } from 'antd';
 import { PlusOutlined, ReloadOutlined } from '@ant-design/icons';
 import apiClient from '../../../shared/api/axios';
 import type { ApiResponse } from '../../../shared/types/api.types';
@@ -12,6 +12,7 @@ type Draft = { name: string; content: string; categoryCode: string };
 const statusNames: Record<string, string> = { PENDING: '검수 전', INSPECTING: '검수 중', APPROVED: '승인', REJECTED: '반려' };
 
 export function SolapiManagement() {
+  const screens = Grid.useBreakpoint();
   const [balance, setBalance] = useState<number>();
   const [page, setPage] = useState<Page>();
   const [categories, setCategories] = useState<Category[]>([]);
@@ -90,14 +91,14 @@ export function SolapiManagement() {
     </Space>
     {error && <Alert type="error" showIcon message={error} style={{ marginBottom: 16 }} />}
     <Typography.Title level={4}>솔라피 템플릿 및 검수</Typography.Title>
-    <Table<Template> rowKey="templateId" dataSource={page?.templateList ?? []} loading={loading} pagination={false} scroll={{ x: 750 }}
+    <Table<Template> rowKey="templateId" dataSource={page?.templateList ?? []} loading={loading} pagination={false} size={screens.md ? 'middle' : 'small'} scroll={{ x: screens.md ? 750 : 360 }}
       expandable={{ rowExpandable: item => Boolean(item.comments?.length), expandedRowRender: item => <div>{item.comments?.map((comment, index) => <p key={index}>{comment.content}</p>)}</div> }}
       columns={[
-        { title: '이름', dataIndex: 'name' },
-        { title: '템플릿 ID', dataIndex: 'templateId' },
-        { title: '내용', dataIndex: 'content', ellipsis: true },
+        { title: '이름', dataIndex: 'name', render: (name: string, item: Template) => <Typography.Link onClick={() => Modal.info({ title: name, content: <div><p>{item.templateId}</p><p style={{ whiteSpace: 'pre-wrap' }}>{item.content}</p></div>, okText: '닫기' })}>{name}</Typography.Link> },
+        { title: '템플릿 ID', dataIndex: 'templateId', responsive: ['md'] },
+        { title: '내용', dataIndex: 'content', ellipsis: true, responsive: ['md'] },
         { title: '검수 상태', dataIndex: 'status', render: (status: string) => <Tag color={status === 'APPROVED' ? 'green' : status === 'REJECTED' ? 'red' : 'default'}>{statusNames[status] ?? status}</Tag> },
-        { title: '관리', render: (_, item) => <Space><Button onClick={() => { setEditing(item); form.setFieldsValue(item); setVisible(true); }} disabled={!['PENDING', 'REJECTED'].includes(item.status)}>수정</Button><Button onClick={() => inspect(item)} disabled={item.status !== 'PENDING'}>검수 요청</Button></Space> },
+        { title: '관리', render: (_, item) => <Space size={4}><Button size="small" onClick={() => { setEditing(item); form.setFieldsValue(item); setVisible(true); }} disabled={!['PENDING', 'REJECTED'].includes(item.status)}>수정</Button><Button size="small" onClick={() => inspect(item)} disabled={item.status !== 'PENDING'}>검수 요청</Button></Space> },
       ]} />
     <Space style={{ marginTop: 12 }}>
       <Button disabled={keys.length <= 1 || loading} onClick={() => { const next = keys.slice(0, -1); setKeys(next); void load(next[next.length - 1]); }}>이전</Button>
