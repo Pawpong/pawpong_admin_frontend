@@ -13,6 +13,7 @@ export type AdminPermission = keyof AuthResponse['permissions'];
  * 여기에 없는 경로는 모든 관리자가 쓸 수 있다.
  */
 const ROUTE_PERMISSION: Array<{ prefix: string; permission: AdminPermission }> = [
+  { prefix: '/settings/infra-settlement', permission: 'canManageAdmins' },
   { prefix: '/settings/backups', permission: 'canManageAdmins' },
   { prefix: '/settings/health', permission: 'canViewStatistics' },
   { prefix: '/monitoring', permission: 'canViewStatistics' },

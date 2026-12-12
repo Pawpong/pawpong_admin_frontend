@@ -14,6 +14,7 @@ const CommunityReports = lazy(() => import('../pages/reports/CommunityReports'))
 const PopularKeywords = lazy(() => import('../pages/settings/PopularKeywords'));
 const SystemHealth = lazy(() => import('../pages/settings/SystemHealth'));
 const ServerMonitoring = lazy(() => import('../pages/ServerMonitoring'));
+const InfraSettlement = lazy(() => import('../pages/settings/InfraSettlement'));
 const ProductionBackups = lazy(() => import('../pages/settings/ProductionBackups'));
 const NotificationHistory = lazy(() => import('../pages/notifications/NotificationHistory'));
 const EmailTemplates = lazy(() => import('../pages/notifications/EmailTemplates'));
@@ -93,6 +94,7 @@ function App() {
                 <Route path="reports/community" element={<CommunityReports />} />
                 <Route path="settings/keywords" element={<PopularKeywords />} />
                 <Route path="settings/health" element={<SystemHealth />} />
+                <Route path="settings/infra-settlement" element={<InfraSettlement />} />
                 <Route path="settings/backups" element={<ProductionBackups />} />
                 <Route path="notifications/history" element={<NotificationHistory />} />
                 <Route path="notifications/email" element={<EmailTemplates />} />
