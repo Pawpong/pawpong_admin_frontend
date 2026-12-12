@@ -83,6 +83,7 @@ export const navigation = [
       { path: '/settings/app-version', label: '앱 버전', icon: <SettingOutlined /> },
       { path: '/settings/app-splash', label: '앱 시작 화면', icon: <SettingOutlined /> },
       { path: '/settings/health', label: '시스템 상태', icon: <SettingOutlined /> },
+      { path: '/settings/infra-settlement', label: '인프라 정산', icon: <FileTextOutlined /> },
       { path: '/settings/backups', label: '운영 DB 백업', icon: <SettingOutlined /> },
     ],
   },
