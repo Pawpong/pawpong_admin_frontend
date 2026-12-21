@@ -118,6 +118,33 @@ export interface AiImageJob {
   completedAt: string | null;
 }
 
+/** 사용량 집계 기간 (일). 1은 한국 시간 오늘 0시부터 */
+export type AiImageUsageDays = 1 | 7 | 30;
+
+/** 건수·추정 비용 합계. 비용은 토큰으로 계산한 추정치다. */
+export interface AiImageUsageTotals {
+  total: number;
+  succeeded: number;
+  failed: number;
+  estimatedCostUsd: number;
+}
+
+/** 사용자 1명의 사용량 */
+export interface AiImageUsageUser extends AiImageUsageTotals {
+  userId: string;
+  userRole: 'adopter' | 'breeder';
+  user: AiImageJobUser;
+  lastCreatedAt: string;
+}
+
+/** 사용량 응답 (사용자는 추정 비용 많은 순, 최대 100명) */
+export interface AiImageUsage {
+  days: AiImageUsageDays;
+  since: string;
+  totals: AiImageUsageTotals;
+  users: AiImageUsageUser[];
+}
+
 /** 작업 목록 조회 조건 */
 export interface AiImageJobQuery {
   status?: AiImageJobStatus;
@@ -180,11 +207,9 @@ export const aiImageApi = {
    * 항상 끊기므로 이 호출에만 별도 타임아웃을 준다(백엔드 상한 120초 + 여유).
    */
   generatePreview: async (payload: AiImagePreviewRequest): Promise<AiImagePreviewResult> => {
-    const response = await apiClient.post<{ data: AiImagePreviewResult }>(
-      '/ai-image-admin/filter/preview',
-      payload,
-      { timeout: 130_000 },
-    );
+    const response = await apiClient.post<{ data: AiImagePreviewResult }>('/ai-image-admin/filter/preview', payload, {
+      timeout: 130_000,
+    });
     return response.data.data;
   },
 
@@ -200,6 +225,12 @@ export const aiImageApi = {
       params: { page, limit: pageSize, ...query },
     });
     return response.data;
+  },
+
+  /** GET /api/ai-image-admin/usage */
+  getUsage: async (days: AiImageUsageDays): Promise<AiImageUsage> => {
+    const response = await apiClient.get<{ data: AiImageUsage }>('/ai-image-admin/usage', { params: { days } });
+    return response.data.data;
   },
 
   /**
