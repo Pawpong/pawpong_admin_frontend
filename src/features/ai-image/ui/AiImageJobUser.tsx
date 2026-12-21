@@ -12,7 +12,7 @@ const ACCOUNT_STATUS: Record<string, { label: string; color?: string }> = {
 const ROLE_LABELS: Record<string, string> = { adopter: '입양자', breeder: '브리더' };
 
 /** 이름·계정으로 식별하고 ID는 필요할 때 펼쳐 확인·복사한다. */
-export function AiImageJobUser({ job }: { job: AiImageJob }) {
+export function AiImageJobUser({ job }: { job: Pick<AiImageJob, 'user' | 'userId' | 'userRole'> }) {
   const user = job.user;
   const isDeleted = user?.accountStatus === 'deleted';
   const isMissing = user?.accountStatus === 'missing';
