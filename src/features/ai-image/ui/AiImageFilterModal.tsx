@@ -21,6 +21,7 @@ import type { FormInstance } from 'antd';
 
 import type { AiImageAssetPurpose, AiImageFilter, AiImagePreviewResult } from '../api/aiImageApi';
 import { MAX_REFERENCE_IMAGES, type AiImageReferenceAsset } from '../hooks/useAiImageFilterCrud';
+import { AI_IMAGE_FILTER_TEMPLATES } from '../model/filterTemplates';
 
 interface AiImageFilterModalProps {
   visible: boolean;
@@ -103,6 +104,22 @@ export function AiImageFilterModal({
         <Row gutter={24}>
           {/* ---------- 필터 정의 ---------- */}
           <Col xs={24} md={13}>
+            {!editingFilter && (
+              <Form.Item
+                name="template"
+                label="템플릿"
+                extra="고르면 필터명·설명·프롬프트·제외할 요소·후처리가 채워집니다. 이미 입력한 내용은 덮어씁니다"
+              >
+                <Select
+                  placeholder="템플릿으로 시작하기"
+                  options={AI_IMAGE_FILTER_TEMPLATES.map(({ name }) => ({ value: name, label: name }))}
+                  onChange={(name: string) =>
+                    form.setFieldsValue(AI_IMAGE_FILTER_TEMPLATES.find((template) => template.name === name))
+                  }
+                />
+              </Form.Item>
+            )}
+
             <Form.Item
               name="name"
               label="필터명"
